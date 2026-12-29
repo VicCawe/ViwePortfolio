@@ -1,28 +1,139 @@
 ﻿@inherits LayoutComponentBase
-<MudThemeProvider/>
+
+<MudThemeProvider Theme="@_portfolioTheme"
+                  IsDarkMode="@_isDarkMode"
+                  ObserveSystemDarkModeChange="false" />
+
 <MudPopoverProvider />
 <MudDialogProvider />
-<MudSnackbarElement />
+<MudSnackbarProvider />
 
-<div class="portfolio-layout">
+<div class="site-shell">
 
-    <header class="portfolio-header">
-        <nav class="navbar">
-            <a href="" class="brand">Viwe Cawe</a>
+    <MudLayout Class="portfolio-layout">
 
-            <div class="nav-links">
-                <NavLink href="" Match="NavLinkMatch.All">
+        <MudAppBar Class="portfolio-header"
+                   Color="Color.Default"
+                   Elevation="0"
+                   Fixed="false">
 
-                </NavLink>
+            <div class="portfolio-navbar">
+
+                <!-- Brand -->
+                <a href="" class="brand">
+                    <span class="brand-mark">VC.</span>
+                    <span class="brand-name">Viwe Cawe</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-links" aria-label="Main navigation">
+
+                    <NavLink href="" Match="NavLinkMatch.All">
+                        Home
+                    </NavLink>
+
+                    <NavLink href="about">About</NavLink>
+
+                    <NavLink href="projects">Projects</NavLink>
+
+                    <NavLink href="experience">Experience</NavLink>
+
+                    <NavLink href="contact">Contact</NavLink>
+
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+
+                    <MudIconButton Icon="@(_isDarkMode
+                                   ? Icons.Material.Filled.LightMode
+                               : Icons.Material.Filled.DarkMode)"
+                                   Color="Color.Primary"
+                                   OnClick="ToggleTheme"
+                                   aria-label="Toggle colour theme" />
+
+                    <!-- Mobile Navigation -->
+                    <div class="mobile-navigation">
+
+                        <MudMenu Icon="@Icons.Material.Filled.Menu"
+                                 AriaLabel="Open navigation menu"
+                                 Color="Color.Inherit">
+
+                            <MudMenuItem Href="./" Label="Home" />
+                            <MudMenuItem Href="about" Label="About" />
+                            <MudMenuItem Href="projects" Label="Projects" />
+                            <MudMenuItem Href="experience" Label="Experience" />
+                            <MudMenuItem Href="contact" Label="Contact" />
+
+                        </MudMenu>
+
+                    </div>
+
+                </div>
+
             </div>
-        </nav>
-    </header>
+
+        </MudAppBar>
+
+        <MudMainContent Class="portfolio-content pt-0"
+                        role="main">
+
+            <div class="content-frame">
+                @Body
+            </div>
+
+        </MudMainContent>
+
+        <footer class="portfolio-footer">
+
+            <div class="footer-inner">
+
+                <span>Viwe Cawe · .NET Software Developer</span>
+
+                <span>© @DateTime.Now.Year</span>
+
+            </div>
+
+        </footer>
+
+    </MudLayout>
+
 </div>
 
-<main class="portfolio-content">
-    @Body
-</main>
+@code {
+    private bool _isDarkMode = true;
 
-<footer class="portfolio-footer">
-    <p>@DateTime.Now.Year Viwe Cawe All Rights Reserved</p>
-</footer>
+    private readonly MudTheme _portfolioTheme = new()
+    {
+        PaletteDark = new PaletteDark()
+        {
+            Primary = "#10B981",
+            PrimaryContrastText = "#0F172A",
+            Background = "#0F172A",
+            Surface = "#1E293B",
+            TextPrimary = "#F8FAFC",
+            TextSecondary = "#94A3B8",
+            AppbarBackground = "#0F172A",
+            AppbarText = "#F8FAFC",
+            Divider = "#334155"
+        },
+
+        PaletteLight = new PaletteLight()
+        {
+            Primary = "#047857",
+            PrimaryContrastText = "#FFFFFF",
+            Background = "#F8FAFC",
+            Surface = "#FFFFFF",
+            TextPrimary = "#0F172A",
+            TextSecondary = "#475569",
+            AppbarBackground = "#FFFFFF",
+            AppbarText = "#0F172A",
+            Divider = "#E2E8F0"
+        }
+
+    };
+    private void ToggleTheme()
+    {
+        _isDarkMode = !_isDarkMode;
+    }
+}
