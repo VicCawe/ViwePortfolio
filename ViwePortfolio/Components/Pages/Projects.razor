@@ -1,39 +1,47 @@
 ﻿@page "/projects"
 @using ViwePortfolioApp.Core.Enums
 @using ViwePortfolioApp.Core.Models
+@using ViwePortfolioApp.Core.Interfaces
 
+@inject IPortfolioProjectService PortfolioProjectService
 <PageTitle>Viwe Cawe | Projects</PageTitle>
 <MudText Typo="Typo.h4">
-    @_project.Title
+    My Projects 
 </MudText>
 
-<MudText Typo="Typo.body1">
-    @_project.Description
-</MudText>
+@foreach (var project in _projects)
+{
+    <article @key="project.Slug" class="mb-6">
 
-<ul>
-    @foreach (var tech in @_project.Technologies)
-    {
-        <li>@tech</li>
-    }
-</ul>
+        <MudText Typo="Typo.h5">
+            @project.Title
+        </MudText>
 
+        <MudText Typo="Typo.subtitle2"
+                 Color="Color.Primary">
+            @project.Category
+        </MudText>
+
+        <MudText Typo="Typo.body1">
+            @project.Description
+        </MudText>
+
+        <ul>
+            @foreach (var technology in project.Technologies)
+            {
+                <li>@technology</li>
+            }
+        </ul>
+
+    </article>
+
+    <MudDivider Class="mb-6" />
+}
 @code {
-    private readonly PortfolioProject _project = new()
-        {
-            Slung = "My-Portfolio-Project",
-            Title = "Portfolio Project",
-            Description = "This is a sample project description.",
-            Category = ProjectCategory.Personal,
-            Status = ProjectStatus.InDevelopment,
-            isFeatured = true,
-            Technologies = new List<string>
-        {
-         "C#",
-         ".NET",
-         "Blazor"
-        }
-
-
-        };
+    private IReadOnlyList<PortfolioProject> _projects = new List<PortfolioProject>();
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _projects = PortfolioProjectService.GetAll();
+    }
 }
