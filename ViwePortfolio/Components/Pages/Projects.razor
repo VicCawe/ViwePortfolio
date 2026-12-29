@@ -1,7 +1,39 @@
 ﻿@page "/projects"
+@using ViwePortfolioApp.Core.Enums
+@using ViwePortfolioApp.Core.Models
+
 <PageTitle>Viwe Cawe | Projects</PageTitle>
-<h3>Projects</h3>
+<MudText Typo="Typo.h4">
+    @_project.Title
+</MudText>
+
+<MudText Typo="Typo.body1">
+    @_project.Description
+</MudText>
+
+<ul>
+    @foreach (var tech in @_project.Technologies)
+    {
+        <li>@tech</li>
+    }
+</ul>
 
 @code {
+    private readonly PortfolioProject _project = new()
+        {
+            Slung = "My-Portfolio-Project",
+            Title = "Portfolio Project",
+            Description = "This is a sample project description.",
+            Category = ProjectCategory.Personal,
+            Status = ProjectStatus.InDevelopment,
+            isFeatured = true,
+            Technologies = new List<string>
+        {
+         "C#",
+         ".NET",
+         "Blazor"
+        }
 
+
+        };
 }
