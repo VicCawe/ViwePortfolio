@@ -1,4 +1,5 @@
 ﻿@inherits LayoutComponentBase
+@using ViwePortfolioApp.Themes
 
 <MudThemeProvider Theme="@_portfolioTheme"
                   IsDarkMode="@_isDarkMode"
@@ -17,61 +18,8 @@
                    Elevation="0"
                    Fixed="false">
 
-            <div class="portfolio-navbar">
-
-                <!-- Brand -->
-                <a href="" class="brand">
-                    <span class="brand-mark">VC.</span>
-                    <span class="brand-name">Viwe Cawe</span>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="nav-links" aria-label="Main navigation">
-
-                    <NavLink href="" Match="NavLinkMatch.All">
-                        Home
-                    </NavLink>
-
-                    <NavLink href="about">About</NavLink>
-
-                    <NavLink href="projects">Projects</NavLink>
-
-                    <NavLink href="experience">Experience</NavLink>
-
-                    <NavLink href="contact">Contact</NavLink>
-
-                </nav>
-
-                <!-- Header Actions -->
-                <div class="header-actions">
-
-                    <MudIconButton Icon="@(_isDarkMode
-                                   ? Icons.Material.Filled.LightMode
-                               : Icons.Material.Filled.DarkMode)"
-                                   Color="Color.Primary"
-                                   OnClick="ToggleTheme"
-                                   aria-label="Toggle colour theme" />
-
-                    <!-- Mobile Navigation -->
-                    <div class="mobile-navigation">
-
-                        <MudMenu Icon="@Icons.Material.Filled.Menu"
-                                 AriaLabel="Open navigation menu"
-                                 Color="Color.Inherit">
-
-                            <MudMenuItem Href="./" Label="Home" />
-                            <MudMenuItem Href="about" Label="About" />
-                            <MudMenuItem Href="projects" Label="Projects" />
-                            <MudMenuItem Href="experience" Label="Experience" />
-                            <MudMenuItem Href="contact" Label="Contact" />
-
-                        </MudMenu>
-
-                    </div>
-
-                </div>
-
-            </div>
+            <Navbar IsDarkMode="@_isDarkMode"
+                    OnThemeToggle="ToggleTheme" />
 
         </MudAppBar>
 
@@ -84,54 +32,19 @@
 
         </MudMainContent>
 
-        <footer class="portfolio-footer">
-
-            <div class="footer-inner">
-
-                <span>Viwe Cawe · .NET Software Developer</span>
-
-                <span>© @DateTime.Now.Year</span>
-
-            </div>
-
-        </footer>
+        <Footer />
 
     </MudLayout>
 
 </div>
 
 @code {
+
     private bool _isDarkMode = true;
 
-    private readonly MudTheme _portfolioTheme = new()
-    {
-        PaletteDark = new PaletteDark()
-        {
-            Primary = "#10B981",
-            PrimaryContrastText = "#0F172A",
-            Background = "#0F172A",
-            Surface = "#1E293B",
-            TextPrimary = "#F8FAFC",
-            TextSecondary = "#94A3B8",
-            AppbarBackground = "#0F172A",
-            AppbarText = "#F8FAFC",
-            Divider = "#334155"
-        },
+    private readonly MudTheme _portfolioTheme =
+        PortfolioTheme.Create();
 
-        PaletteLight = new PaletteLight()
-        {
-            Primary = "#047857",
-            PrimaryContrastText = "#FFFFFF",
-            Background = "#F8FAFC",
-            Surface = "#FFFFFF",
-            TextPrimary = "#0F172A",
-            TextSecondary = "#475569",
-            AppbarBackground = "#FFFFFF",
-            AppbarText = "#0F172A",
-            Divider = "#E2E8F0"
-        }
-
-    };
     private void ToggleTheme()
     {
         _isDarkMode = !_isDarkMode;

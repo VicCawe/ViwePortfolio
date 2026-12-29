@@ -1,0 +1,22 @@
+.portfolio-footer {
+    border-top: 1px solid var(--mud-palette-divider);
+    color: var(--mud-palette-text-secondary);
+    font-size: 14px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 860px) {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
