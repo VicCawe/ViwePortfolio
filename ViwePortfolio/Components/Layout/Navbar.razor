@@ -1,0 +1,62 @@
+﻿<div class="portfolio-navbar">
+
+    <a href="" class="brand">
+        <span class="brand-mark">VC.</span>
+        <span class="brand-name">Viwe Cawe</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <NavLink href="" Match="NavLinkMatch.All">
+            Home
+        </NavLink>
+
+        <NavLink href="about">About</NavLink>
+        <NavLink href="projects">Projects</NavLink>
+        <NavLink href="experience">Experience</NavLink>
+        <NavLink href="contact">Contact</NavLink>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <MudIconButton Icon="@(IsDarkMode
+                       ? Icons.Material.Filled.LightMode
+                   : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Primary"
+                       OnClick="RequestThemeToggle"
+                       aria-label="Toggle colour theme" />
+
+        <div class="mobile-navigation">
+
+            <MudMenu Icon="@Icons.Material.Filled.Menu"
+                     AriaLabel="Open navigation menu"
+                     Color="Color.Inherit">
+
+                <MudMenuItem Href="./" Label="Home" />
+                <MudMenuItem Href="about" Label="About" />
+                <MudMenuItem Href="projects" Label="Projects" />
+                <MudMenuItem Href="experience" Label="Experience" />
+                <MudMenuItem Href="contact" Label="Contact" />
+
+            </MudMenu>
+
+        </div>
+
+    </div>
+
+</div>
+
+@code {
+
+    [Parameter]
+    public bool IsDarkMode { get; set; }
+
+    [Parameter]
+    public EventCallback OnThemeToggle { get; set; }
+
+    private async Task RequestThemeToggle()
+    {
+        await OnThemeToggle.InvokeAsync();
+    }
+}

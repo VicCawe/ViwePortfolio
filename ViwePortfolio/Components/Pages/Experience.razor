@@ -1,0 +1,123 @@
+﻿@page "/experience"
+
+@namespace ViwePortfolioApp.Components.Pages
+
+<PageTitle>Experience | Viwe Cawe</PageTitle>
+
+<section class="experience-page"
+         aria-labelledby="experience-title">
+
+    <header class="experience-header">
+
+        <h1 id="experience-title">
+            Professional Experience
+        </h1>
+
+        <p>
+            Commercial software development, system integration
+            and ownership across the software development lifecycle.
+        </p>
+
+    </header>
+
+    <article class="experience-entry">
+
+        <MudPaper Class="experience-surface"
+                  Outlined="true"
+                  Elevation="0">
+
+            <!-- Employment information -->
+
+            <div class="role-header">
+
+                <div>
+
+                    <h2>Software Developer</h2>
+
+                    <p class="company-name">
+                        Table Mountain Aerial Cableway
+                    </p>
+
+                    <p class="role-level">
+                        Sole Developer · Current Level: Mid-Level
+                    </p>
+
+                </div>
+
+                <MudChip T="string"
+                         Color="Color.Primary"
+                         Variant="Variant.Outlined">
+
+                    2024 – Present
+
+                </MudChip>
+
+            </div>
+
+            <p class="role-description">
+                Responsible for designing, developing and maintaining
+                internal software applications that support business
+                operations. As the sole software developer, I manage
+                projects from requirements gathering and system design
+                through implementation, testing and deployment.
+            </p>
+
+            <div class="experience-grid">
+
+                <!-- Responsibilities -->
+
+                <section class="responsibilities">
+
+                    <h3>Key Responsibilities</h3>
+
+                    <ul>
+
+                        @foreach (var responsibility in _responsibilities)
+                        {
+                            <li>@responsibility</li>
+                        }
+
+                    </ul>
+
+                </section>
+
+                <!-- Technical contributions -->
+
+                <section class="contributions">
+
+                    <h3>Selected Engineering Contributions</h3>
+
+                    @foreach (var contribution in _contributions)
+                    {
+                        <div class="contribution-item"
+                             @key="contribution.Title">
+
+                            <h4>@contribution.Title</h4>
+
+                            <p>@contribution.Description</p>
+
+                        </div>
+                    }
+
+                </section>
+
+            </div>
+
+            <div class="experience-actions">
+
+                <MudButton Href="projects"
+                           Color="Color.Primary"
+                           Variant="Variant.Outlined"
+                           EndIcon="@Icons.Material.Filled.ArrowForward">
+
+                    Explore my projects
+
+                </MudButton>
+
+            </div>
+
+        </MudPaper>
+
+    </article>
+
+</section>

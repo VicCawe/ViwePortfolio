@@ -1,10 +1,15 @@
 using ViwePortfolio.Components;
+using MudBlazor.Services;
+using ViwePortfolioApp.Core.Interfaces;
+using ViwePortfolioApp.Core.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddMudServices();
+builder.Services.AddSingleton<IPortfolioProjectService, PortfolioProjectService>();
 
 var app = builder.Build();
 

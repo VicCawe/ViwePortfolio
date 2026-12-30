@@ -1,0 +1,142 @@
+.hero-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    padding: clamp(40px, 7vw, 90px) 0;
+}
+
+/* Professional introduction */
+
+.hero-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--mud-palette-primary);
+    margin-bottom: 8px;
+}
+
+.hero-role {
+    font-size: 15px;
+    color: var(--mud-palette-text-secondary);
+    margin-bottom: 24px;
+}
+
+.hero-content h1 {
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--mud-palette-text-primary);
+    margin: 0 0 24px;
+}
+
+    .hero-content h1 span {
+        color: var(--mud-palette-primary);
+    }
+
+.hero-description {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--mud-palette-text-secondary);
+    margin-bottom: 32px;
+}
+
+/* Call to action */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .hero-actions ::deep .hero-action {
+        min-height: 48px;
+        border-radius: 10px;
+        text-transform: none;
+        font-weight: 600;
+    }
+
+/* Engineering panel */
+
+.hero-panel {
+    min-width: 0;
+}
+
+    .hero-panel ::deep .hero-focus-panel {
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid var(--mud-palette-divider);
+        background: linear-gradient( 145deg, var(--mud-palette-surface), var(--mud-palette-background) );
+    }
+
+    .hero-panel h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+/* Engineering focus rows */
+
+.focus-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--mud-palette-divider);
+}
+
+    .focus-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+.focus-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 12px;
+}
+
+.focus-row h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.focus-row p {
+    font-size: 13px;
+    color: var(--mud-palette-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-panel ::deep .hero-focus-panel {
+        padding: 20px;
+    }
+}

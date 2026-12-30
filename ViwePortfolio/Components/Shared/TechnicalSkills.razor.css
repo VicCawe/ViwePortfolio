@@ -1,0 +1,103 @@
+.skills-section {
+    padding: clamp(40px, 5vw, 64px) 0;
+    border-top: 1px solid var(--mud-palette-divider);
+}
+
+    .skills-section h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 32px;
+        color: var(--mud-palette-text-primary);
+    }
+
+/* Skills grid */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.skill-group {
+    display: flex;
+    min-width: 0;
+}
+
+    .skill-group ::deep .skill-group-surface {
+        width: 100%;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid var(--mud-palette-divider);
+        background-color: var(--mud-palette-surface);
+        transition: border-color 0.2s ease;
+    }
+
+    .skill-group h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--mud-palette-text-primary);
+        margin: 0 0 20px;
+    }
+
+/* Technology chips */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Learning section */
+
+.learning-section {
+    margin-top: 32px;
+    padding: 24px;
+    border-left: 3px solid var(--mud-palette-primary);
+    border-radius: 8px;
+    background-color: var(--mud-palette-surface);
+}
+
+    .learning-section h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 8px;
+    }
+
+    .learning-section p {
+        color: var(--mud-palette-text-secondary);
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+/* Hover effects */
+
+@media (hover: hover) {
+
+    .skill-group:hover ::deep .skill-group-surface {
+        border-color: var(--mud-palette-primary);
+    }
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-group ::deep .skill-group-surface {
+        transition: none;
+    }
+}

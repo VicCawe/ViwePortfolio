@@ -1,0 +1,70 @@
+﻿@using ViwePortfolioApp.Core.Models
+@using ViwePortfolioApp.Core.Enums
+
+<article class="project-card">
+
+    <MudCard Class="project-card-surface"
+             Outlined="true"
+             Elevation="0">
+
+        <MudCardContent Class="project-card-content">
+
+            <div class="card-meta">
+
+                <span class="project-category">
+                    @Project.Category
+                </span>
+
+                @if (Project.Status != ProjectStatus.NotSpecified)
+                {
+                    <span class="project-status">
+                        @StatusLabel
+                    </span>
+                }
+
+            </div>
+
+            <h2 class="project-title">
+                @Project.Title
+            </h2>
+
+            <p class="project-summary">
+                @Project.Description
+            </p>
+
+            <div class="technology-list">
+
+                @foreach (var technology in Project.Technologies)
+                {
+                    <MudChip T="string"
+                             Size="Size.Small"
+                             Variant="Variant.Outlined"
+                             Class="ma-0">
+
+                        @technology
+
+                    </MudChip>
+                }
+
+            </div>
+
+        </MudCardContent>
+
+    </MudCard>
+
+</article>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public PortfolioProject Project { get; set; } = default!;
+
+    private string StatusLabel => Project.Status switch
+    {
+        ProjectStatus.Planned => "Planned",
+        ProjectStatus.InDevelopment => "In development",
+        ProjectStatus.Completed => "Completed",
+        _ => string.Empty
+    };
+}

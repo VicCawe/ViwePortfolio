@@ -1,9 +1,52 @@
 ﻿@inherits LayoutComponentBase
+@using ViwePortfolioApp.Themes
 
-@Body
+<MudThemeProvider Theme="@_portfolioTheme"
+                  IsDarkMode="@_isDarkMode"
+                  ObserveSystemDarkModeChange="false" />
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="site-shell">
+
+    <MudLayout Class="portfolio-layout">
+
+        <MudAppBar Class="portfolio-header"
+                   Color="Color.Default"
+                   Elevation="0"
+                   Fixed="false">
+
+            <Navbar IsDarkMode="@_isDarkMode"
+                    OnThemeToggle="ToggleTheme" />
+
+        </MudAppBar>
+
+        <MudMainContent Class="portfolio-content pt-0"
+                        role="main">
+
+            <div class="content-frame">
+                @Body
+            </div>
+
+        </MudMainContent>
+
+        <Footer />
+
+    </MudLayout>
+
 </div>
+
+@code {
+
+    private bool _isDarkMode = true;
+
+    private readonly MudTheme _portfolioTheme =
+        PortfolioTheme.Create();
+
+    private void ToggleTheme()
+    {
+        _isDarkMode = !_isDarkMode;
+    }
+}

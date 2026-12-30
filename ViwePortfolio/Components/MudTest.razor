@@ -1,0 +1,16 @@
+﻿@page "/MudTest"
+@inject ISnackbar snackbar
+<h3>MudTest</h3>
+
+
+<MudButton Variant="Variant.Filled"
+           Color="Color.Primary"
+            OnClick="ShowMessage">
+
+</MudButton>
+@code {
+    private void ShowMessage()
+    {
+        snackbar.Add("MudBlazor Is Working!", Severity.Success);
+    }
+}

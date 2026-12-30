@@ -1,0 +1,126 @@
+﻿@page "/contact"
+
+@namespace ViwePortfolioApp.Components.Pages
+@using Microsoft.JSInterop
+@using Microsoft.Extensions.Logging
+
+@inject IJSRuntime JS
+@inject ISnackbar Snackbar
+@inject ILogger<Contact> Logger
+
+<PageTitle>Contact | Viwe Cawe</PageTitle>
+
+<section class="contact-page"
+         aria-labelledby="contact-title">
+
+    <header class="contact-header">
+
+        <h1 id="contact-title">
+            Let's <span>Connect.</span>
+        </h1>
+
+        <p>
+            Get in touch to discuss professional opportunities,
+            software engineering or potential collaborations.
+        </p>
+
+    </header>
+
+    <div class="contact-grid">
+
+        <!-- Email -->
+
+        <article class="contact-card">
+
+            <MudPaper Class="contact-surface"
+                      Elevation="0"
+                      Outlined="true">
+
+                <div class="contact-icon">
+
+                    <MudIcon Icon="@Icons.Material.Filled.Email"
+                             Color="Color.Primary"
+                             Size="Size.Large" />
+
+                </div>
+
+                <h2>Email</h2>
+
+                <p class="contact-value">
+                    @EmailAddress
+                </p>
+
+                <div class="contact-actions">
+
+                    <MudButton Href="@EmailLink"
+                               Variant="Variant.Filled"
+                               Color="Color.Primary">
+
+                        Send email
+
+                    </MudButton>
+
+                    <MudButton OnClick="CopyEmailAsync"
+                               Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.ContentCopy">
+
+                        Copy email
+
+                    </MudButton>
+
+                </div>
+
+            </MudPaper>
+
+        </article>
+
+        <!-- GitHub -->
+
+        <article class="contact-card">
+
+            <MudPaper Class="contact-surface"
+                      Elevation="0"
+                      Outlined="true">
+
+                <div class="contact-icon">
+
+                    <MudIcon Icon="@Icons.Custom.Brands.GitHub"
+                             Color="Color.Primary"
+                             Size="Size.Large" />
+
+                </div>
+
+                <h2>GitHub</h2>
+
+                <p class="contact-value">
+                    @@VicCawe
+                </p>
+
+                <p class="contact-description">
+                    Explore my public personal projects
+                    and software development work.
+                </p>
+
+                <div class="contact-actions">
+
+                    <MudButton Href="@GitHubUrl"
+                               Target="_blank"
+                               rel="noopener noreferrer"
+                               Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               EndIcon="@Icons.Material.Filled.OpenInNew">
+
+                        View GitHub
+
+                    </MudButton>
+
+                </div>
+
+            </MudPaper>
+
+        </article>
+
+    </div>
+
+</section>

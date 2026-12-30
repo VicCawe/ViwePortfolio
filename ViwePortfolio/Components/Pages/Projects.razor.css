@@ -1,0 +1,22 @@
+.projects-header {
+    margin-bottom: 36px;
+}
+
+    .projects-header h1 {
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .projects-header p {
+        color: var(--mud-palette-text-secondary);
+        font-size: 16px;
+        line-height: 1.7;
+        max-width: 650px;
+    }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+}

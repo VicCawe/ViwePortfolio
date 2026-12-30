@@ -1,0 +1,41 @@
+﻿@page "/projects"
+
+@using ViwePortfolioApp.Core.Models
+@using ViwePortfolioApp.Core.Interfaces
+@using ViwePortfolio.Components.Shared
+
+@inject IPortfolioProjectService ProjectService
+
+<PageTitle>Projects | Viwe Cawe</PageTitle>
+
+<section class="projects-header">
+
+    <h1>Projects</h1>
+
+    <p>
+        A collection of professional software solutions,
+        system integrations and personal development projects.
+    </p>
+
+</section>
+
+<div class="project-grid">
+
+    @foreach (var project in _projects)
+    {
+        <ProjectCard @key="project.Slug"
+                     Project="@project" />
+    }
+
+</div>
+
+@code {
+
+    private IReadOnlyList<PortfolioProject> _projects =
+        Array.Empty<PortfolioProject>();
+
+    protected override void OnInitialized()
+    {
+        _projects = ProjectService.GetAll();
+    }
+}

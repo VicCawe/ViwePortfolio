@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="ViwePortfolio/ViwePortfolio.csproj" />
+  <Project Path="ViwePortfolioApp.Core/ViwePortfolioApp.Core.csproj" Id="c9af6799-5de3-4650-b301-889e773b3b33" />
+  <Project Path="ViwePortfolioApp.Test/ViwePortfolioApp.Test.csproj" Id="98651a44-8a7f-4afd-a4ce-48b2198feca9" />
 </Solution>
