@@ -1,47 +1,41 @@
 ﻿@page "/projects"
-@using ViwePortfolioApp.Core.Enums
+
 @using ViwePortfolioApp.Core.Models
 @using ViwePortfolioApp.Core.Interfaces
+@using ViwePortfolio.Components.Shared
 
-@inject IPortfolioProjectService PortfolioProjectService
-<PageTitle>Viwe Cawe | Projects</PageTitle>
-<MudText Typo="Typo.h4">
-    My Projects 
-</MudText>
+@inject IPortfolioProjectService ProjectService
 
-@foreach (var project in _projects)
-{
-    <article @key="project.Slug" class="mb-6">
+<PageTitle>Projects | Viwe Cawe</PageTitle>
 
-        <MudText Typo="Typo.h5">
-            @project.Title
-        </MudText>
+<section class="projects-header">
 
-        <MudText Typo="Typo.subtitle2"
-                 Color="Color.Primary">
-            @project.Category
-        </MudText>
+    <h1>Projects</h1>
 
-        <MudText Typo="Typo.body1">
-            @project.Description
-        </MudText>
+    <p>
+        A collection of professional software solutions,
+        system integrations and personal development projects.
+    </p>
 
-        <ul>
-            @foreach (var technology in project.Technologies)
-            {
-                <li>@technology</li>
-            }
-        </ul>
+</section>
 
-    </article>
+<div class="project-grid">
 
-    <MudDivider Class="mb-6" />
-}
+    @foreach (var project in _projects)
+    {
+        <ProjectCard @key="project.Slug"
+                     Project="@project" />
+    }
+
+</div>
+
 @code {
-    private IReadOnlyList<PortfolioProject> _projects = new List<PortfolioProject>();
+
+    private IReadOnlyList<PortfolioProject> _projects =
+        Array.Empty<PortfolioProject>();
+
     protected override void OnInitialized()
     {
-        base.OnInitialized();
-        _projects = PortfolioProjectService.GetAll();
+        _projects = ProjectService.GetAll();
     }
 }
