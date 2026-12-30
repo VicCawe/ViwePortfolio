@@ -1,7 +1,216 @@
 ﻿@page "/about"
-<PageTitle>Viwe Cawe | About</PageTitle>
-<h3>About</h3>
 
-@code {
+<PageTitle>About Me | Viwe Cawe</PageTitle>
 
-}
+<section class="about-page" aria-labelledby="about-title">
+
+    <header class="about-header">
+
+        <h1 id="about-title">About Me</h1>
+
+    </header>
+
+    <!-- Personal introduction -->
+
+    <div class="about-intro-grid">
+
+        <section class="about-story">
+
+            <h2>
+                Building software with
+                <span>purpose.</span>
+            </h2>
+
+            <p>
+                I'm Viwe Cawe, a Mid-Level .NET Software Developer
+                with a strong interest in software engineering,
+                systems integration and business technology.
+            </p>
+
+            <p>
+                My professional journey has given me practical
+                experience across the software development lifecycle,
+                from understanding business requirements and designing
+                systems to implementing, testing and deploying
+                software solutions.
+            </p>
+
+            <p>
+                I enjoy solving complex problems, understanding
+                how systems interact and transforming business
+                requirements into maintainable applications.
+            </p>
+
+            <p>
+                I believe effective software development requires
+                more than technical knowledge. It requires an
+                understanding of the people, processes and business
+                objectives behind every solution.
+            </p>
+
+        </section>
+
+        <!-- Development philosophy -->
+
+        <aside class="about-approach">
+
+            <MudPaper Class="approach-surface"
+                      Outlined="true"
+                      Elevation="0">
+
+                <h2>My Development Approach</h2>
+
+                <div class="approach-item">
+                    <MudIcon Icon="@Icons.Material.Filled.Search"
+                             Color="Color.Primary" />
+
+                    <div>
+                        <h3>Understand</h3>
+                        <p>Identify the real business problem and its requirements.</p>
+                    </div>
+                </div>
+
+                <div class="approach-item">
+                    <MudIcon Icon="@Icons.Material.Filled.AccountTree"
+                             Color="Color.Primary" />
+
+                    <div>
+                        <h3>Design</h3>
+                        <p>Plan the architecture, data structures and user experience.</p>
+                    </div>
+                </div>
+
+                <div class="approach-item">
+                    <MudIcon Icon="@Icons.Material.Filled.Code"
+                             Color="Color.Primary" />
+
+                    <div>
+                        <h3>Build and Validate</h3>
+                        <p>Develop maintainable software and verify its functionality.</p>
+                    </div>
+                </div>
+
+                <div class="approach-item">
+                    <MudIcon Icon="@Icons.Material.Filled.TrendingUp"
+                             Color="Color.Primary" />
+
+                    <div>
+                        <h3>Continuously Improve</h3>
+                        <p>Strengthen reliability, performance and engineering practices.</p>
+                    </div>
+                </div>
+
+            </MudPaper>
+
+        </aside>
+
+    </div>
+
+    <!-- Academic journey -->
+
+    <section class="education-section">
+
+        <h2>Academic Journey</h2>
+
+        <MudTimeline TimelinePosition="TimelinePosition.Start"
+                     Modifiers="false">
+
+            <MudTimelineItem Color="Color.Primary"
+                             Icon="@Icons.Material.Filled.School">
+
+                <article class="education-entry">
+
+                    <span class="education-status">
+                        Previous Studies
+                    </span>
+
+                    <h3>Eduvos</h3>
+
+                    <h4>
+                        Bachelor of Information Technology
+                        (Software Development)
+                    </h4>
+
+                    <p>
+                        Developed my academic foundation in
+                        information technology, programming
+                        and software development.
+                    </p>
+
+                </article>
+
+            </MudTimelineItem>
+
+            <MudTimelineItem Color="Color.Primary"
+                             Icon="@Icons.Material.Filled.School">
+
+                <article class="education-entry">
+
+                    <span class="education-status">
+                        Enrolled for 2027
+                    </span>
+
+                    <h3>The IIE</h3>
+
+                    <h4>
+                        Bachelor of Information Technology
+                        in Business Systems (BITBS)
+                    </h4>
+
+                    <p>
+                        Pursuing further academic development
+                        to strengthen my understanding of business
+                        processes, systems analysis and the
+                        strategic application of information
+                        technology.
+                    </p>
+
+                </article>
+
+            </MudTimelineItem>
+
+        </MudTimeline>
+
+    </section>
+
+    <!-- Career direction -->
+
+    <section class="career-section">
+
+        <h2>Why Business Systems?</h2>
+
+        <p>
+            As artificial intelligence increasingly assists with software
+            development and code generation, I believe the value of a
+            software engineer extends beyond writing code. Technical
+            competence remains essential, particularly when evaluating
+            AI-generated solutions, making architectural decisions and
+            ensuring software quality.
+        </p>
+
+        <p>
+            My decision to pursue a Bachelor of Information Technology
+            in Business Systems is intentional. I want to complement
+            my technical experience with a broader understanding of
+            business processes, systems analysis, organizational
+            objectives and strategic decision-making.
+        </p>
+
+        <p>
+            My goal is to bridge the gap between business requirements
+            and technical implementation, leveraging AI as a development
+            tool while remaining accountable for designing reliable,
+            maintainable and business-aligned software solutions.
+        </p>
+
+        <MudButton Href="experience"
+                   Variant="Variant.Outlined"
+                   Color="Color.Primary"
+                   EndIcon="@Icons.Material.Filled.ArrowForward">
+
+            View my professional experience
+
+        </MudButton>
+
+    </section>
+</section>
