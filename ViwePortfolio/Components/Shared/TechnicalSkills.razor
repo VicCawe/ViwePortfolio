@@ -1,0 +1,101 @@
+﻿@namespace ViwePortfolio.Components.Shared
+
+<section class="skills-section"
+         aria-labelledby="skills-title">
+
+    <h2 id="skills-title">
+        Technical Skills
+    </h2>
+
+    <div class="skills-grid">
+
+        @foreach (var group in _skillGroups)
+        {
+            <article class="skill-group"
+                     @key="group.Title">
+
+                <MudPaper Class="skill-group-surface"
+                          Elevation="0"
+                          Outlined="true">
+
+                    <h3>@group.Title</h3>
+
+                    <div class="skill-tags">
+
+                        @foreach (var skill in group.Skills)
+                        {
+                            <MudChip T="string"
+                                     Variant="Variant.Outlined"
+                                     Size="Size.Small"
+                                     Class="ma-0">
+
+                                @skill
+
+                            </MudChip>
+                        }
+
+                    </div>
+
+                </MudPaper>
+
+            </article>
+        }
+
+    </div>
+
+    <!-- Learning roadmap -->
+
+    <aside class="learning-section">
+
+        <h3>Currently Developing</h3>
+
+
+        <p>
+            Building on my previous studies in Information Technology
+            (Software Development) at Eduvos and my professional experience
+            as a .NET Software Developer, I am enrolled for a Bachelor of
+            Information Technology in Business Systems (BITBS) at The IIE
+            for 2027.
+        </p>
+
+        <p>
+            My decision to pursue Business Systems is intentional.
+            While my professional experience has strengthened my technical
+            abilities, I want to deepen my understanding of business
+            processes, systems analysis and how technology supports
+            organizational objectives.
+        </p>
+
+        <p>
+            My goal is to bridge the gap between business requirements
+            and technical implementation, evolving beyond software
+            development towards designing effective, scalable and
+            strategically aligned software solutions.
+        </p>
+
+        <p>
+            Alongside my academic journey, I am expanding my expertise
+            in production engineering, software quality, cloud
+            technologies, automation and application reliability.
+        </p>
+
+        <div class="skill-tags">
+
+            @foreach (var skill in _developingSkills)
+            {
+                <MudChip T="string"
+                         Variant="Variant.Outlined"
+                         Color="Color.Primary"
+                         Size="Size.Small"
+                         Class="ma-0">
+
+                    @skill
+
+                </MudChip>
+            }
+
+        </div>
+
+    </aside>
+
+</section>
